@@ -15,9 +15,9 @@ if __name__ == "__main__":
     assert np.allclose(forward(h, h)[1], [-1, 1])
     print("통과!")
 
-    elbow, hand = forward(np.pi / 4, np.pi / 6)
+    elbow, hand = forward(np.pi / 6, np.pi / 8)
     pts = np.array([[0, 0], elbow, hand])
     plt.plot(pts[:, 0], pts[:, 1], "o-", linewidth=4)
     plt.axis("equal")
     plt.grid()
-    plt.savefig("arm.png")
+    plt.savefig("images/arm.png")
