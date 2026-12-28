@@ -1,0 +1,23 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def forward(t1, t2, L1=1.0, L2=1.0):
+    """관절 각도(라디안) -> 팔꿈치, 손끝 좌표"""
+    elbow = np.array([np.cos(t1), np.sin(t1)])
+    hand = elbow + np.array([np.cos(t1+t2), np.sin(t1+t2)])
+    return elbow, hand
+
+if __name__ == "__main__":
+    h = np.pi / 2
+    assert np.allclose(forward(0, 0)[1], [2, 0])
+    assert np.allclose(forward(h, 0)[1], [0, 2])
+    assert np.allclose(forward(0, h)[1], [1, 1])
+    assert np.allclose(forward(h, h)[1], [-1, 1])
+    print("통과!")
+
+    elbow, hand = forward(np.pi / 4, np.pi / 6)
+    pts = np.array([[0, 0], elbow, hand])
+    plt.plot(pts[:, 0], pts[:, 1], "o-", linewidth=4)
+    plt.axis("equal")
+    plt.grid()
+    plt.savefig("arm.png")
