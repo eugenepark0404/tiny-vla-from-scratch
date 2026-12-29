@@ -25,6 +25,9 @@ if __name__ == "__main__":
     assert np.allclose(forward(0, h)[1], [1, 1])
     assert np.allclose(forward(h, h)[1], [-1, 1])
     assert np.allclose(forward(0, h, L1=2, L2=3)[1], [2, 3])
+    for x, y in [(1, 1), (0.5, 1.2), (-0.8, 1.0), (1.0, -0.9)]:
+        t1, t2 = inverse(x, y, L1=1.2, L2=0.7)
+        assert np.allclose(forward(t1, t2, L1=1.2, L2=0.7)[1], [x, y])
     print("통과!")
 
     elbow, hand = forward(np.pi / 6, np.pi / 8)
