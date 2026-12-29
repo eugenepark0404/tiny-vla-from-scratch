@@ -7,6 +7,17 @@ def forward(t1, t2, L1=1.0, L2=1.0):
     hand = elbow + np.array([L2*np.cos(t1+t2), L2*np.sin(t1+t2)])
     return elbow, hand
 
+def inverse(x, y, L1=1.0, L2=1.0):
+    """손끝 좌표 -> 관절 각도(라디안)"""
+    c2 = (x**2 + y**2 - L1**2 - L2**2) / (2 * L1 * L2)
+    if abs(c2) > 1 + 1e-9:
+        raise ValueError("팔이 닿지 않는 위치예요")
+    t2 = np.arccos(np.clip(c2, -1, 1))
+    alpha = np.arctan2(y, x)
+    beta = np.arctan2(L2 * np.sin(t2), L1 + L2 * np.cos(t2))
+    t1 = alpha - beta
+    return t1, t2
+
 if __name__ == "__main__":
     h = np.pi / 2
     assert np.allclose(forward(0, 0)[1], [2, 0])
