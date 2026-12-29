@@ -3,8 +3,8 @@ import matplotlib.pyplot as plt
 
 def forward(t1, t2, L1=1.0, L2=1.0):
     """관절 각도(라디안) -> 팔꿈치, 손끝 좌표"""
-    elbow = np.array([np.cos(t1), np.sin(t1)])
-    hand = elbow + np.array([np.cos(t1+t2), np.sin(t1+t2)])
+    elbow = np.array([L1*np.cos(t1), L1*np.sin(t1)])
+    hand = elbow + np.array([L2*np.cos(t1+t2), L2*np.sin(t1+t2)])
     return elbow, hand
 
 if __name__ == "__main__":
@@ -13,6 +13,7 @@ if __name__ == "__main__":
     assert np.allclose(forward(h, 0)[1], [0, 2])
     assert np.allclose(forward(0, h)[1], [1, 1])
     assert np.allclose(forward(h, h)[1], [-1, 1])
+    assert np.allclose(forward(0, h, L1=2, L2=3)[1], [2, 3])
     print("통과!")
 
     elbow, hand = forward(np.pi / 6, np.pi / 8)
