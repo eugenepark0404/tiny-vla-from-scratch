@@ -6,5 +6,5 @@ git commit -m "메세지"
 
 git push
 
-cd .. :이전 파일로 이동하기
+cd .. :한칸 위 폴더로 이동하기
 
