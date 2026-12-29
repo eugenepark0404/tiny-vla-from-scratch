@@ -11,7 +11,7 @@ In the end, a simulated 2-link arm should follow commands such as "go to the red
 ## Progress
 
 - [x] Forward kinematics of a 2-link arm
-- [ ] Inverse kinematics
+- [x] Inverse kinematics
 - [ ] PID control
 - [ ] Behavior cloning
 - [ ] Vision-language-action model
