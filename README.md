@@ -13,7 +13,7 @@ In the end, a simulated 2-link arm should follow commands such as "go to the red
 - [x] Forward kinematics of a 2-link arm
 - [x] Inverse kinematics
 - [x] PID control
-- [ ] Behavior cloning
+- [x] Behavior cloning
 - [ ] Vision-language-action model
 
 ![2-link arm](images/arm.png)
@@ -22,4 +22,5 @@ In the end, a simulated 2-link arm should follow commands such as "go to the red
 ## How to run
 
     pip install numpy matplotlib
+    pip install numpy matplotlib torch
     python -m robot.kinematics
