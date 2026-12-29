@@ -14,10 +14,11 @@ In the end, a simulated 2-link arm should follow commands such as "go to the red
 - [x] Inverse kinematics
 - [x] PID control
 - [x] Behavior cloning
-- [ ] Vision-language-action model
+- [x] Vision-language-action model
 
 ![2-link arm](images/arm.png)
 ![2-link arm drawing a circle](images/circle.gif)
+![Same scene, different commands](images/vla.png)
 
 ## How to run
 
