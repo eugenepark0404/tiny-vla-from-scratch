@@ -5,7 +5,7 @@ A small project to build a vision-language-action (VLA) model from scratch in Py
 ## Goal
 
 I want to understand how a robot arm moves and how a VLA model controls it.
-I write each part myself, starting from basic kinematics.
+I build it step by step with the help of an AI assistant, starting from basic kinematics.
 In the end, a simulated 2-link arm should follow commands such as "go to the red circle".
 
 ## Progress
@@ -22,6 +22,5 @@ In the end, a simulated 2-link arm should follow commands such as "go to the red
 
 ## How to run
 
-    pip install numpy matplotlib
     pip install numpy matplotlib torch
     python -m robot.kinematics
