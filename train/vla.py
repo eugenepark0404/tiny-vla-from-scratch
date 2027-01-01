@@ -8,21 +8,21 @@ from robot.scene import COLORS, draw, random_position
 torch.manual_seed(0)
 np.random.seed(0)
 
-# 1. 언어: 단어마다 번호를 붙인다
+# 1. Language: give each word a number
 SENTENCES = ["go to the {} circle", "touch the {} one", "move to {}"]
 words = sorted(set(" ".join(SENTENCES).replace("{}", "").split()) | set(COLORS))
 WORD_ID = {word: i for i, word in enumerate(words)}
 
 def encode(sentence):
-    """문장 -> 어떤 단어가 들어 있는지 0과 1로 표시"""
+    """Sentence -> 0s and 1s marking which words it contains"""
     vector = np.zeros(len(words), dtype=np.float32)
     for word in sentence.split():
         vector[WORD_ID[word]] = 1
     return vector
 
-# 2. 데이터: 원 세 개가 있는 이미지 + 명령 -> 정답 각도
+# 2. Data: image with three circles + command -> correct angles
 def random_scene():
-    """겹치지 않는 원 세 개 놓기"""
+    """Place three circles that do not overlap"""
     while True:
         p = np.array([random_position() for _ in range(3)])
         gaps = [np.linalg.norm(p[a] - p[b]) for a, b in [(0, 1), (0, 2), (1, 2)]]
@@ -45,7 +45,7 @@ def make_data(n):
     Y = torch.tensor(np.array(angles), dtype=torch.float32)
     return X, T, Y, np.array(goals), sentences
 
-# 3. 모델: 눈(vision) + 귀(language) -> 행동(action)
+# 3. Model: eyes (vision) + ears (language) -> action
 class TinyVLA(nn.Module):
     def __init__(self):
         super().__init__()
@@ -61,8 +61,8 @@ class TinyVLA(nn.Module):
         )
 
     def forward(self, image, text):
-        seen = self.vision(image)                       # 이미지에서 찾은 특징 32가지
-        focus = torch.sigmoid(self.language(text))      # 문장이 정한 각 특징의 중요도 (0~1)
+        seen = self.vision(image)                       # 32 features found in the image
+        focus = torch.sigmoid(self.language(text))      # weight of each feature, set by the sentence (0 to 1)
         return self.action(seen * focus[:, :, None, None])
 
 def test(model, X, T, goals):
@@ -87,13 +87,13 @@ if __name__ == "__main__":
             optimizer.step()
         if epoch % 5 == 0:
             errors = test(model, X_test, T_test, goals)[1]
-            print(f"epoch {epoch}, 평균 오차 {errors.mean():.3f}, 성공률 {(errors < 0.15).mean():.0%}")
+            print(f"epoch {epoch}, mean error {errors.mean():.3f}, success rate {(errors < 0.15).mean():.0%}")
 
-    # 문장을 엉터리로 섞으면? (언어를 정말 쓰는지 확인)
+    # What if the sentences are shuffled? (checks that language is really used)
     errors = test(model, X_test, T_test[torch.randperm(500)], goals)[1]
-    print(f"문장을 섞었을 때 성공률 {(errors < 0.15).mean():.0%}")
+    print(f"success rate with shuffled sentences {(errors < 0.15).mean():.0%}")
 
-    # 4. 같은 이미지에 명령만 바꿔 보기
+    # 4. Same image, different commands
     scene = random_scene()
     image = draw([(c, x, y) for c, (x, y) in scene.items()])
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.5))
@@ -110,4 +110,4 @@ if __name__ == "__main__":
         ax.set_title(sentence)
     plt.savefig("images/vla.png")
     torch.save(model.state_dict(), "vla.pt")
-    print("저장 완료!")
+    print("Saved!")

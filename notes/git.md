@@ -1,10 +1,10 @@
-git status : 지금 뭐가 바뀌었는지 보기
+git status : see what has changed
 
-git add . : 이번에 기록할 파일 고르기 (.은 현재 폴더 전부, 원하는 건 . 대신 그 파일 이름 작성)
+git add . : choose the files to record (. means everything in the current folder; to pick one file, write its name instead of .)
 
-git commit -m "메세지"
+git commit -m "message"
 
 git push
 
-cd .. :한칸 위 폴더로 이동하기
+cd .. : move up one folder
 

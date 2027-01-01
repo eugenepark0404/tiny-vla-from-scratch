@@ -2,6 +2,9 @@
 
 A small project to build a vision-language-action (VLA) model from scratch in Python.
 
+> [!WARNING]
+> This project was made for personal use. I do not recommend using it yourself. It comes with no warranty or support.
+
 ## Goal
 
 I want to understand how a robot arm moves and how a VLA model controls it.

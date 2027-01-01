@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 from robot.kinematics import forward, inverse
 
-# 손끝이 지나갈 원 위의 점 60개
+# 60 points on the circle the fingertip follows
 angles = np.linspace(0, 2 * np.pi, 60)
 xs = 0.8 + 0.5 * np.cos(angles)
 ys = 0.8 + 0.5 * np.sin(angles)
@@ -23,4 +23,4 @@ def update(i):
 
 ani = FuncAnimation(fig, update, frames=len(xs))
 ani.save("images/circle.gif", writer=PillowWriter(fps=20))
-print("저장 완료!")
+print("Saved!")
